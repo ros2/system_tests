@@ -33,7 +33,7 @@ using namespace std::chrono_literals;
 
 TEST_F(QosRclcppTestFixture, test_best_available_policies_subscription) {
   if (this_rmw_implementation == "rmw_zenoh_cpp") {
-    GTEST_SKIP();
+    GTEST_SKIP() << "rmw_zenoh_cpp reports BEST_AVAILABLE policies without resolving them";
   }
 
   const std::string topic = "/test_best_available_subscription";
@@ -96,7 +96,7 @@ TEST_F(QosRclcppTestFixture, test_best_available_policies_subscription) {
 
 TEST_F(QosRclcppTestFixture, test_best_available_policies_publisher) {
   if (this_rmw_implementation == "rmw_zenoh_cpp") {
-    GTEST_SKIP();
+    GTEST_SKIP() << "rmw_zenoh_cpp reports BEST_AVAILABLE policies without resolving them";
   }
 
   const std::string topic = "/test_best_available_publisher";
@@ -159,10 +159,6 @@ TEST_F(QosRclcppTestFixture, test_best_available_policies_publisher) {
 }
 
 TEST_F(QosRclcppTestFixture, test_best_available_policies_services) {
-  if (this_rmw_implementation == "rmw_zenoh_cpp") {
-    GTEST_SKIP();
-  }
-
   // Test no errors occur when creating a service with best available policies
   rclcpp::Node node("test_create_service_with_best_available_policies");
   node.create_service<test_msgs::srv::Empty>(
