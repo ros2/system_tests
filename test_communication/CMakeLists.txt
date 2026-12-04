@@ -193,19 +193,13 @@ if(BUILD_TESTING)
       set(rmw_implementation2_is_cyclonedds TRUE)
     endif()
 
-    set(rmw_implementation1_is_zenoh FALSE)
-    set(rmw_implementation2_is_zenoh FALSE)
-    if(rmw_implementation1 MATCHES "(.*)zenoh(.*)")
-      set(rmw_implementation1_is_zenoh TRUE)
-    endif()
-    if(rmw_implementation2 MATCHES "(.*)zenoh(.*)")
-      set(rmw_implementation2_is_zenoh TRUE)
-    endif()
-      # Zenoh will not interoperate with any DDS based middlewares so we skip
-      # all multi-vendor tests.
+    # Only DDS-based RMWs interoperate, so skip mixed pairs that involve any other RMW
+    # (rmw_zenoh_cpp, rmw_unix_socket_cpp, ...). Fast DDS's RMW is rmw_fastrtps_cpp.
+    set(dds_rmw_regex "(dds|fastrtps)")
     if(
-      (rmw_implementation1_is_zenoh AND NOT rmw_implementation2_is_zenoh) OR
-      (rmw_implementation2_is_zenoh AND NOT rmw_implementation1_is_zenoh)
+      NOT rmw_implementation1 STREQUAL rmw_implementation2 AND
+      (NOT rmw_implementation1 MATCHES "${dds_rmw_regex}" OR
+      NOT rmw_implementation2 MATCHES "${dds_rmw_regex}")
     )
       set(SKIP_TEST "SKIP_TEST")
     endif()
