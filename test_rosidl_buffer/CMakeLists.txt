@@ -250,6 +250,7 @@ if(BUILD_TESTING)
 
       ament_add_ros_isolated_gtest(test_accel_endpoint_cleanup__${rmw_impl}
         test/test_accel_endpoint_cleanup.cpp
+        test/allocation_counter.cpp
         ENV RMW_IMPLEMENTATION=${rmw_impl}
       )
       if(TARGET test_accel_endpoint_cleanup__${rmw_impl})
