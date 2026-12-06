@@ -17,91 +17,23 @@
 // everything it allocated for them once the context is shut down.
 //
 // Allocations are counted by replacing the global operator new/delete of this
-// test binary, so that memory allocated inside the RMW and its middleware is
-// seen too, without depending on a particular RMW implementation.
+// test binary (see allocation_counter.cpp), so that memory allocated inside the
+// RMW and its middleware is seen too, without depending on a particular RMW
+// implementation.
 
 #include <gtest/gtest.h>
 
-#include <atomic>
 #include <chrono>
 #include <cstdint>
-#include <cstdlib>
 #include <memory>
-#include <new>
 #include <string>
 #include <vector>
 
+#include "allocation_counter.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "rosidl_buffer/buffer.hpp"
 #include "test_rosidl_buffer/msg/byte_array.hpp"
 #include "test_rosidl_buffer/test_buffer_impl.hpp"
-
-namespace
-{
-std::atomic<int64_t> g_live_allocations{0};
-}  // namespace
-
-void * operator new(std::size_t size)
-{
-  void * ptr = std::malloc(size ? size : 1);
-  if (!ptr) {
-    throw std::bad_alloc();
-  }
-  ++g_live_allocations;
-  return ptr;
-}
-
-void * operator new(std::size_t size, const std::nothrow_t &) noexcept
-{
-  void * ptr = std::malloc(size ? size : 1);
-  if (ptr) {
-    ++g_live_allocations;
-  }
-  return ptr;
-}
-
-void * operator new[](std::size_t size)
-{
-  return operator new(size);
-}
-
-void * operator new[](std::size_t size, const std::nothrow_t & tag) noexcept
-{
-  return operator new(size, tag);
-}
-
-void operator delete(void * ptr) noexcept
-{
-  if (ptr) {
-    --g_live_allocations;
-    std::free(ptr);
-  }
-}
-
-void operator delete(void * ptr, std::size_t) noexcept
-{
-  operator delete(ptr);
-}
-
-void operator delete(void * ptr, const std::nothrow_t &) noexcept
-{
-  operator delete(ptr);
-}
-
-void operator delete[](void * ptr) noexcept
-{
-  operator delete(ptr);
-}
-
-void operator delete[](void * ptr, std::size_t) noexcept
-{
-  operator delete(ptr);
-}
-
-void operator delete[](void * ptr, const std::nothrow_t &) noexcept
-{
-  operator delete(ptr);
-}
 
 namespace
 {
@@ -166,11 +98,11 @@ void check_no_growth(DestroyOrder order)
 {
   // The first cycle loads plugins and fills one-time caches.
   run_cycle(order);
-  const int64_t baseline = g_live_allocations.load();
+  const int64_t baseline = live_allocations();
   for (int i = 0; i < kCycles; ++i) {
     run_cycle(order);
   }
-  const int64_t growth = g_live_allocations.load() - baseline;
+  const int64_t growth = live_allocations() - baseline;
   EXPECT_LE(growth, kMaxAllocationsPerCycle * kCycles)
     << growth << " allocations still alive after " << kCycles << " cycles";
 }
