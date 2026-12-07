@@ -17,6 +17,9 @@ import importlib
 import sys
 import time
 
+from rclpy.executors import ExternalShutdownException
+from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+
 
 def talker(message_name, number_of_cycles, namespace):
     from test_msgs.message_fixtures import get_test_msg
@@ -26,27 +29,31 @@ def talker(message_name, number_of_cycles, namespace):
     module = importlib.import_module(message_pkg + '.msg')
     msg_mod = getattr(module, message_name)
 
-    rclpy.init(args=[])
+    with rclpy.init(args=[]):
+        node = rclpy.create_node('talker', namespace=namespace)
 
-    node = rclpy.create_node('talker', namespace=namespace)
+        chatter_pub = node.create_publisher(
+            msg_mod, 'test/message/' + message_name, 10)
 
-    chatter_pub = node.create_publisher(
-        msg_mod, 'test/message/' + message_name, 10)
-
-    cycle_count = 0
-    print('talker: beginning loop')
-    msgs = get_test_msg(message_name)
-    while rclpy.ok() and cycle_count < number_of_cycles:
-        msg_count = 0
-        for msg in msgs:
-            chatter_pub.publish(msg)
-            msg_count += 1
-            print('publishing message #%d' % msg_count)
-            time.sleep(0.01)
-        cycle_count += 1
-        time.sleep(0.1)
-    node.destroy_node()
-    rclpy.shutdown()
+        cycle_count = 0
+        print('talker: beginning loop')
+        msgs = get_test_msg(message_name)
+        try:
+            while rclpy.ok() and cycle_count < number_of_cycles:
+                msg_count = 0
+                for msg in msgs:
+                    chatter_pub.publish(msg)
+                    msg_count += 1
+                    print('publishing message #%d' % msg_count)
+                    time.sleep(0.01)
+                cycle_count += 1
+                time.sleep(0.1)
+        except _rclpy.RCLError:
+            # SIGINT shuts down the context asynchronously, so it may become
+            # invalid between the rclpy.ok() check and the call to publish().
+            if rclpy.ok():
+                raise
+            raise ExternalShutdownException()
 
 
 if __name__ == '__main__':
@@ -61,7 +68,7 @@ if __name__ == '__main__':
             message_name=args.message_name,
             namespace=args.namespace,
             number_of_cycles=args.number_of_cycles)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         print('talker stopped cleanly')
     except BaseException:
         print('exception in talker:', file=sys.stderr)
