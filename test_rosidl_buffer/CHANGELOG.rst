@@ -2,8 +2,8 @@
 Changelog for package test_rosidl_buffer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.25.4 (2026-12-09)
+-------------------
 * Run test_rosidl_buffer tests on rmw_zenoh_cpp (backport `#612 <https://github.com/ros2/system_tests/issues/612>`_) (`#617 <https://github.com/ros2/system_tests/issues/617>`_)
   Co-authored-by: Maurice Alexander Purnawan <mauricepurnawan@gmail.com>
   Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
