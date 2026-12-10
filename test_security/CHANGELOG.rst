@@ -2,6 +2,34 @@
 Changelog for package test_security
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Remove references to rmw_fastrtps_dynamic_cpp from test_security (`#619 <https://github.com/ros2/system_tests/issues/619>`_)
+  `rmw_fastrtps_dynamic_cpp` was removed in
+  https://github.com/ros2/rmw_fastrtps/pull/923, so the condition for
+  enabling the security tests and the Windows-only Fast DDS transport
+  workaround in the launch test template do not need to check for it
+  anymore.
+* Remove dead rmw_connext_cpp conditions from test_security (`#618 <https://github.com/ros2/system_tests/issues/618>`_)
+  `rmw_connext_cpp` and `rmw_connext_dynamic_cpp` were dropped in
+  https://github.com/ros2/ros2/pull/1116 and have not been part of any
+  distro since Foxy, so these conditions are never true. Also remove the
+  TODO about removing them.
+* Fix rmw_fastrtps SHM crash on Windows with secured large messages (`#605 <https://github.com/ros2/system_tests/issues/605>`_)
+  On Windows, FastDDS SHM transport may cause an Access Violation (0xC0000005)
+  when previous tests kill a process using SIGTERM.
+  Fix by setting FASTDDS_BUILTIN_TRANSPORTS=UDPv4 in the test environment on Windows
+  for rmw_fastrtps_cpp and rmw_fastrtps_dynamic_cpp to force UDPv4 transport till
+  an isolation plugin is written.
+  Fixes `#561 <https://github.com/ros2/system_tests/issues/561>`_
+  Co-authored-by: Aaravanand <aaravanand@gmail.com>
+* Granular rclcpp includes (`#601 <https://github.com/ros2/system_tests/issues/601>`_)
+* Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_)
+* Fix test_security using rmw_connextdds by disabling Monitoring 2.0 (`#596 <https://github.com/ros2/system_tests/issues/596>`_)
+* use C++ 20 in default. (`#597 <https://github.com/ros2/system_tests/issues/597>`_)
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+* Contributors: Aarav Anand, Alejandro Hernández Cordero, Christophe Bedard, Francisco Gallego Salido, Tomoya Fujita
+
 0.25.3 (2026-03-24)
 -------------------
 * Use new ROSIDL aggregate CMake target (`#587 <https://github.com/ros2/system_tests/issues/587>`_)

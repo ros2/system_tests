@@ -2,6 +2,15 @@
 Changelog for package test_rclcpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Granular rclcpp includes (`#601 <https://github.com/ros2/system_tests/issues/601>`_)
+* Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_)
+* test_rclcpp: Add local and async set_parameters_atomically tests (`#282 <https://github.com/ros2/system_tests/issues/282>`_) (`#595 <https://github.com/ros2/system_tests/issues/595>`_)
+* use C++ 20 in default. (`#597 <https://github.com/ros2/system_tests/issues/597>`_)
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+* Contributors: Aarav Anand, Alejandro Hernández Cordero, Tomoya Fujita
+
 0.25.3 (2026-03-24)
 -------------------
 * Add tests isolation in test_rclcpp (`#583 <https://github.com/ros2/system_tests/issues/583>`_)

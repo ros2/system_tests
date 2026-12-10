@@ -2,6 +2,14 @@
 Changelog for package test_quality_of_service
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Granular rclcpp includes (`#601 <https://github.com/ros2/system_tests/issues/601>`_)
+* Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_)
+* use C++ 20 in default. (`#597 <https://github.com/ros2/system_tests/issues/597>`_)
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+* Contributors: Alejandro Hernández Cordero, Tomoya Fujita
+
 0.25.3 (2026-03-24)
 -------------------
 * Use new ROSIDL aggregate CMake target (`#587 <https://github.com/ros2/system_tests/issues/587>`_)

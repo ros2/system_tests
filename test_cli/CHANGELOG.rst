@@ -2,6 +2,15 @@
 Changelog for package test_cli
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Granular rclcpp includes (`#601 <https://github.com/ros2/system_tests/issues/601>`_)
+* Move test_cli_remapping into test_cli (`#279 <https://github.com/ros2/system_tests/issues/279>`_) (`#599 <https://github.com/ros2/system_tests/issues/599>`_)
+  Co-authored-by: Aaravanand <aaravanand@gmail.com>
+* use C++ 20 in default. (`#597 <https://github.com/ros2/system_tests/issues/597>`_)
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+* Contributors: Aarav Anand, Alejandro Hernández Cordero, Tomoya Fujita
+
 0.25.3 (2026-03-24)
 -------------------
 

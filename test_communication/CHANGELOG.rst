@@ -2,6 +2,36 @@
 Changelog for package test_communication
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Handle the context being shut down while publishing in publisher_py (`#624 <https://github.com/ros2/system_tests/issues/624>`_)
+  SIGINT shuts down the rclpy context asynchronously, so it can become
+  invalid between the rclpy.ok() check and the call to publish(), which
+  then raises an RCLError. The pending KeyboardInterrupt was then raised
+  inside the generic exception handler, and the process exited with a
+  non-zero exit code, failing test_processes_finished_gracefully.
+  Use the rclpy.init() context manager like the other test scripts, and
+  treat an RCLError raised after the context was shut down as a clean
+  shutdown.
+  Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
+* Skip mixed pub/sub pairs for every non-DDS RMW (`#621 <https://github.com/ros2/system_tests/issues/621>`_)
+  Mixed pub/sub tests were skipped only when one side of the pair is Zenoh.
+  Any other RMW that isn't DDS-based can't talk to a DDS one either, so it
+  got 8 tests per DDS RMW that can never pass. Run mixed pairs only when both
+  RMWs are DDS-based.
+  Claude-Session: https://claude.ai/code/session_012EJmdSvyUzRoZmYQKqLnjQ
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* fix: Added missing header (`#608 <https://github.com/ros2/system_tests/issues/608>`_)
+  Co-authored-by: Janosch Machowinski <j.machowinski@cellumation.com>
+* Granular rclcpp includes (`#601 <https://github.com/ros2/system_tests/issues/601>`_)
+* Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_)
+* use C++ 20 in default. (`#597 <https://github.com/ros2/system_tests/issues/597>`_)
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+* Add in a test for unbounded serialized take. (`#592 <https://github.com/ros2/system_tests/issues/592>`_)
+  This is actually handled differently in rmw_fastrtps_cpp
+  now, so we should have a separate test for it.
+* Contributors: Abderahmane BENALI, Alejandro Hernández Cordero, Chris Lalancette, Janosch Machowinski, Tomoya Fujita
+
 0.25.3 (2026-03-24)
 -------------------
 * Use new ROSIDL aggregate CMake target (`#587 <https://github.com/ros2/system_tests/issues/587>`_)
