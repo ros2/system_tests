@@ -2,6 +2,13 @@
 Changelog for package test_quality_of_service
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_) (`#602 <https://github.com/ros2/system_tests/issues/602>`_)
+  (cherry picked from commit c95be477d4d41c8192c655a7fdea4f8211fd593c)
+  Co-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>
+* Contributors: mergify[bot]
+
 0.25.3 (2026-03-24)
 -------------------
 * Use new ROSIDL aggregate CMake target (`#587 <https://github.com/ros2/system_tests/issues/587>`_)

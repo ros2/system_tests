@@ -2,6 +2,20 @@
 Changelog for package test_cli_remapping
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_) (`#602 <https://github.com/ros2/system_tests/issues/602>`_)
+  (cherry picked from commit c95be477d4d41c8192c655a7fdea4f8211fd593c)
+  Co-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>
+* fix(test_cli_remapping): use EnableRmwIsolation for zenoh router (`#588 <https://github.com/ros2/system_tests/issues/588>`_)
+  test_cli_remapping uses add_launch_test without rmw isolation, so the
+  test executables have no router to connect to when using rmw_zenoh_cpp.
+  Add EnableRmwIsolation() as the first launch action so an in-process
+  router is started before any nodes.  Remove the os.environ snapshot
+  (env=dict(os.environ)) and replace it with additional_env so that the
+  ZENOH_CONFIG_OVERRIDE set by isolation is inherited by the processes.
+* Contributors: Yuyuan Yuan, mergify[bot]
+
 0.25.3 (2026-03-24)
 -------------------
 * Use new ROSIDL aggregate CMake target (`#587 <https://github.com/ros2/system_tests/issues/587>`_)

@@ -2,6 +2,13 @@
 Changelog for package test_rclcpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_) (`#602 <https://github.com/ros2/system_tests/issues/602>`_)
+  (cherry picked from commit c95be477d4d41c8192c655a7fdea4f8211fd593c)
+  Co-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>
+* Contributors: mergify[bot]
+
 0.25.3 (2026-03-24)
 -------------------
 * Add tests isolation in test_rclcpp (`#583 <https://github.com/ros2/system_tests/issues/583>`_)

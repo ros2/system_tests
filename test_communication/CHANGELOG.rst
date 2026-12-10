@@ -2,6 +2,18 @@
 Changelog for package test_communication
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_) (`#602 <https://github.com/ros2/system_tests/issues/602>`_)
+  (cherry picked from commit c95be477d4d41c8192c655a7fdea4f8211fd593c)
+  Co-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>
+* Add in a test for unbounded serialized take. (`#592 <https://github.com/ros2/system_tests/issues/592>`_) (`#593 <https://github.com/ros2/system_tests/issues/593>`_)
+  This is actually handled differently in rmw_fastrtps_cpp
+  now, so we should have a separate test for it.
+  (cherry picked from commit 1a0d6a0ade40f14d1425101fec024b20112c3656)
+  Co-authored-by: Chris Lalancette <clalancette@gmail.com>
+* Contributors: mergify[bot]
+
 0.25.3 (2026-03-24)
 -------------------
 * Use new ROSIDL aggregate CMake target (`#587 <https://github.com/ros2/system_tests/issues/587>`_)
