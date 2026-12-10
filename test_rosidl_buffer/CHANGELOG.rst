@@ -2,8 +2,8 @@
 Changelog for package test_rosidl_buffer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.26.0 (2026-12-09)
+-------------------
 * Move the allocation counter into its own source file (`#623 <https://github.com/ros2/system_tests/issues/623>`_)
   test_accel_endpoint_cleanup replaces the global operator new/delete to
   count live allocations.  With the replacements defined in the same

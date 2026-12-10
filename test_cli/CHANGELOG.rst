@@ -2,8 +2,8 @@
 Changelog for package test_cli
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.26.0 (2026-12-09)
+-------------------
 * Granular rclcpp includes (`#601 <https://github.com/ros2/system_tests/issues/601>`_)
 * Move test_cli_remapping into test_cli (`#279 <https://github.com/ros2/system_tests/issues/279>`_) (`#599 <https://github.com/ros2/system_tests/issues/599>`_)
   Co-authored-by: Aaravanand <aaravanand@gmail.com>

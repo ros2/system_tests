@@ -2,8 +2,8 @@
 Changelog for package test_communication
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.26.0 (2026-12-09)
+-------------------
 * Handle the context being shut down while publishing in publisher_py (`#624 <https://github.com/ros2/system_tests/issues/624>`_)
   SIGINT shuts down the rclpy context asynchronously, so it can become
   invalid between the rclpy.ok() check and the call to publish(), which

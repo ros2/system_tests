@@ -2,8 +2,8 @@
 Changelog for package test_security
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.26.0 (2026-12-09)
+-------------------
 * Remove references to rmw_fastrtps_dynamic_cpp from test_security (`#619 <https://github.com/ros2/system_tests/issues/619>`_)
   `rmw_fastrtps_dynamic_cpp` was removed in
   https://github.com/ros2/rmw_fastrtps/pull/923, so the condition for

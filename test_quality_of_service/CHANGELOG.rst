@@ -2,8 +2,8 @@
 Changelog for package test_quality_of_service
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.26.0 (2026-12-09)
+-------------------
 * Granular rclcpp includes (`#601 <https://github.com/ros2/system_tests/issues/601>`_)
 * Cleanup headers (`#600 <https://github.com/ros2/system_tests/issues/600>`_)
 * use C++ 20 in default. (`#597 <https://github.com/ros2/system_tests/issues/597>`_)
