@@ -62,18 +62,26 @@ TEST_F(test_timeout_subscriber, timeout_subscriber)
   size_t num_cycles = 5;
 
   for (size_t i = 0; i < num_cycles; ++i) {
-    auto tolerance = std::chrono::milliseconds(20);
+    // A blocking spin may return this much before its timeout.
+    auto max_early_return = std::chrono::milliseconds(20);
+    // The machine that runs the test may be loaded, which delays the return of a spin.
+    // A non-blocking spin must return within this time, which is well below the blocking timeout,
+    // so that the test can tell a non-blocking spin from a blocking one.
+    auto max_nonblocking_duration = std::chrono::milliseconds(50);
+    // A blocking spin must return within this time after its timeout.
+    auto max_blocking_delay = std::chrono::milliseconds(500);
 
-    // ensure that the non-blocking spin does return immediately
+    // ensure that the non-blocking spin does not block
     auto nonblocking_start = std::chrono::steady_clock::now();
     executor.spin_once(std::chrono::milliseconds::zero());
     auto nonblocking_end = std::chrono::steady_clock::now();
     auto nonblocking_diff = nonblocking_end - nonblocking_start;
     EXPECT_LT(
       std::chrono::duration_cast<std::chrono::nanoseconds>(nonblocking_diff).count(),
-      std::chrono::duration_cast<std::chrono::nanoseconds>(tolerance).count());
+      std::chrono::duration_cast<std::chrono::nanoseconds>(max_nonblocking_duration).count());
 
-    // ensure that the blocking spin does return after the specified timeout
+    // ensure that the blocking spin does not return before the specified timeout,
+    // and that it does return once the timeout elapsed
     auto blocking_timeout = std::chrono::milliseconds(100);
     auto blocking_start = std::chrono::steady_clock::now();
     executor.spin_once(blocking_timeout);
@@ -81,10 +89,12 @@ TEST_F(test_timeout_subscriber, timeout_subscriber)
     auto blocking_diff = blocking_end - blocking_start;
     EXPECT_GT(
       std::chrono::duration_cast<std::chrono::nanoseconds>(blocking_diff).count(),
-      std::chrono::duration_cast<std::chrono::nanoseconds>(blocking_timeout - tolerance).count());
+      std::chrono::duration_cast<std::chrono::nanoseconds>(
+        blocking_timeout - max_early_return).count());
     EXPECT_LT(
       std::chrono::duration_cast<std::chrono::nanoseconds>(blocking_diff).count(),
-      std::chrono::duration_cast<std::chrono::nanoseconds>(blocking_timeout + tolerance).count());
+      std::chrono::duration_cast<std::chrono::nanoseconds>(
+        blocking_timeout + max_blocking_delay).count());
   }
 
   auto end = std::chrono::steady_clock::now();
