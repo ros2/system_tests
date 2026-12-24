@@ -53,18 +53,11 @@ def generate_test_description(action_type):
     )
 
     return LaunchDescription([
-        # Always stop daemon to isolate tests.
-        ExecuteProcess(
-            cmd=['ros2', 'daemon', 'stop'],
-            name='daemon-stop',
-            on_exit=[
-                SetEnvironmentVariable('RMW_IMPLEMENTATION', '@ACTION_CLIENT_RMW@'),
-                EnableRmwIsolation(),
-                action_server_process,
-                action_client_process,
-                launch_testing.actions.ReadyToTest()
-            ]
-        )
+        SetEnvironmentVariable('RMW_IMPLEMENTATION', '@ACTION_CLIENT_RMW@'),
+        EnableRmwIsolation(),
+        action_server_process,
+        action_client_process,
+        launch_testing.actions.ReadyToTest(),
     ]), locals()
 
 
