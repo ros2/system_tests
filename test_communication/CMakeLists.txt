@@ -553,6 +553,15 @@ if(BUILD_TESTING)
     call_for_each_rmw_implementation(serialize)
     call_for_each_rmw_implementation(pub_sub_serialized)
   endif()
+
+  if(WIN32)
+    # colcon.pkg runs 4 tests at a time.  On Windows that slows down the packages tested at the
+    # same time enough to break their timing tests, so make each test take up all 4 slots.
+    get_property(_tests DIRECTORY PROPERTY TESTS)
+    if(_tests)
+      set_tests_properties(${_tests} PROPERTIES PROCESSORS 4)
+    endif()
+  endif()
 endif()  # BUILD_TESTING
 
 ament_auto_package()
