@@ -58,6 +58,23 @@ public:
   }
 };
 
+/// Wait until the publisher has matched the expected number of subscriptions.
+/// Some RMWs match endpoints asynchronously, even in the same process. A volatile message
+/// published before a subscription has matched is never delivered to it.
+static inline bool wait_for_matched_subscriptions(
+  const rclcpp::PublisherBase & pub, size_t expected_count,
+  std::chrono::seconds timeout = std::chrono::seconds(10))
+{
+  const auto deadline = std::chrono::steady_clock::now() + timeout;
+  while (pub.get_subscription_count() < expected_count) {
+    if (std::chrono::steady_clock::now() > deadline) {
+      return false;
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  }
+  return true;
+}
+
 static inline void multi_consumer_pub_sub_test(bool intra_process)
 {
   std::string node_topic_name = "multi_consumer";
@@ -103,6 +120,7 @@ static inline void multi_consumer_pub_sub_test(bool intra_process)
 
   // wait a moment for everything to initialize
   test_rclcpp::wait_for_subscriber(node, node_topic_name);
+  ASSERT_TRUE(wait_for_matched_subscriptions(*pub, subscriptions.size()));
 
   // sanity check that no callbacks have fired
   EXPECT_EQ(0, counter.load());
@@ -358,6 +376,7 @@ static inline void multi_access_publisher(bool intra_process)
 
   // wait a moment for everything to initialize (pub/subs matching)
   test_rclcpp::wait_for_subscriber(node, node_topic_name);
+  ASSERT_TRUE(wait_for_matched_subscriptions(*pub, 1));
 
   // timers
   uint32_t publish_counter = 0;
