@@ -118,10 +118,10 @@ if(BUILD_TESTING)
 
   # ---------------------------------------------------------------------------
   # Tier 2: launch tests, gated by RMWs that have end-to-end buffer-backend
-  # support. Today that is only rmw_fastrtps_cpp and rmw_zenoh_cpp — extend this
+  # support. Today that is only rmw_fastdds_cpp and rmw_zenoh_cpp — extend this
   # list as other RMWs land full backend support.
   # ---------------------------------------------------------------------------
-  set(_buffer_backend_capable_rmws rmw_fastrtps_cpp rmw_zenoh_cpp)
+  set(_buffer_backend_capable_rmws rmw_fastdds_cpp rmw_zenoh_cpp)
 
   find_package(rmw_implementation_cmake REQUIRED)
   get_available_rmw_implementations(_available_rmws)

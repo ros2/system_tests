@@ -159,13 +159,13 @@ if(BUILD_TESTING)
 
     set(SKIP_TEST "")
 
-    # TODO(wjwwood): Connext and Fast-RTPS do not currently communicate over pub/sub
+    # TODO(wjwwood): Connext and Fast DDS do not currently communicate over pub/sub
     set(rmw_implementation1_is_fastrtps FALSE)
     set(rmw_implementation2_is_fastrtps FALSE)
-    if(rmw_implementation1 MATCHES "(.*)fastrtps(.*)")
+    if(rmw_implementation1 MATCHES "(fastrtps|fastdds)")
       set(rmw_implementation1_is_fastrtps TRUE)
     endif()
-    if(rmw_implementation2 MATCHES "(.*)fastrtps(.*)")
+    if(rmw_implementation2 MATCHES "(fastrtps|fastdds)")
       set(rmw_implementation2_is_fastrtps TRUE)
     endif()
     if(
@@ -194,7 +194,8 @@ if(BUILD_TESTING)
     endif()
 
     # Only DDS-based RMWs interoperate, so skip mixed pairs that involve any other RMW
-    # (rmw_zenoh_cpp, rmw_unix_socket_cpp, ...). Fast DDS's RMW is rmw_fastrtps_cpp.
+    # (rmw_zenoh_cpp, rmw_unix_socket_cpp, ...). Fast DDS's RMW is rmw_fastdds_cpp
+    # (formerly rmw_fastrtps_cpp).
     set(dds_rmw_regex "(dds|fastrtps)")
     if(
       NOT rmw_implementation1 STREQUAL rmw_implementation2 AND
@@ -218,7 +219,7 @@ if(BUILD_TESTING)
         set(message_has_keys TRUE)
       endif()
 
-      # TODO(fgallegosalido): Only fastrtps and connext RMWs interoperate for keyed messages
+      # TODO(fgallegosalido): Only Fast DDS and Connext RMWs interoperate for keyed messages
       if(
         message_has_keys AND
         (
@@ -229,7 +230,7 @@ if(BUILD_TESTING)
         continue()
       endif()
 
-      # TODO(dirk-thomas) WStrings published by FastRTPS can't be received
+      # TODO(dirk-thomas) WStrings published by Fast DDS can't be received
       # correctly by Connext on macOS
       if(
         "${message_type}" STREQUAL "WStrings" AND
@@ -249,7 +250,7 @@ if(BUILD_TESTING)
       )
         continue()
       endif()
-      # CycloneDDS don't FastRTPS interoperate for WString
+      # Cyclone DDS and Fast DDS do not interoperate for WString
       if(
         "${message_type}" STREQUAL "WStrings" AND
         (

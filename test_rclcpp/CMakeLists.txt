@@ -265,10 +265,10 @@ if(BUILD_TESTING)
 
     set(rmw_implementation1_is_fastrtps FALSE)
     set(rmw_implementation2_is_fastrtps FALSE)
-    if(rmw_implementation1 MATCHES "(.*)fastrtps(.*)")
+    if(rmw_implementation1 MATCHES "(fastrtps|fastdds)")
       set(rmw_implementation1_is_fastrtps TRUE)
     endif()
-    if(rmw_implementation2 MATCHES "(.*)fastrtps(.*)")
+    if(rmw_implementation2 MATCHES "(fastrtps|fastdds)")
       set(rmw_implementation2_is_fastrtps TRUE)
     endif()
 
@@ -293,7 +293,7 @@ if(BUILD_TESTING)
 
     # Whitelist cross-vendor tests
     if(NOT (rmw_implementation1 STREQUAL rmw_implementation2))
-      # TODO(sloretz) enable connext/cyclone/fastrtps when all three use 1 participant per context
+      # TODO(sloretz) enable Connext/Cyclone DDS/Fast DDS when all three use 1 participant per context
       if(
         (rmw_implementation1_is_fastrtps AND rmw_implementation2_is_cyclonedds) OR
         (rmw_implementation1_is_cyclonedds AND rmw_implementation2_is_fastrtps) OR

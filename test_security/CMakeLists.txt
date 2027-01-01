@@ -262,6 +262,7 @@ if(BUILD_TESTING)
     # TODO(jacobperron) Disable Connext on Windows until we fix issue with CI
     if(
       (rmw_implementation STREQUAL "rmw_connextdds" AND NOT WIN32) OR
+      rmw_implementation STREQUAL "rmw_fastdds_cpp" OR
       rmw_implementation STREQUAL "rmw_fastrtps_cpp" OR
       rmw_implementation STREQUAL "rmw_cyclonedds_cpp"
     )
